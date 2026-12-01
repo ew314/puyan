@@ -147,8 +147,8 @@ iOS 版本由另一份独立政策覆盖，两者互不适用。</p>
 
 <h2><span class="n">3</span>需要申请的权限，以及为什么</h2>
 
-<p>应用在系统里声明的权限只有下面三项，<strong>没有任何一项在启动时批量索取</strong>——
-全部在你主动使用对应功能时才弹出申请，拒绝授权不影响其他功能。</p>
+<p>应用在系统里声明的权限只有下面四项，<strong>没有任何一项在启动时批量索取</strong>——
+除「安装应用」外，其余全部在你主动使用对应功能时才弹出申请，拒绝授权不影响其他功能。</p>
 
 <table>
   <tr>
@@ -167,10 +167,16 @@ iOS 版本由另一份独立政策覆盖，两者互不适用。</p>
     <td><strong>不离开本机。</strong>画面只在本机渲染与识别，不自动录制、不上传、不保存。</td>
   </tr>
   <tr>
-    <td><strong>网络</strong><br><code>INTERNET</code></td>
+    <td><strong>网络</strong><br><code>INTERNET</code><br><code>ACCESS_NETWORK_STATE</code></td>
     <td>不弹窗（普通权限）</td>
-    <td>仅用于应用内购买时与应用商店通信。提词、跟读、录像全部离线可用。</td>
-    <td>只与应用商店交互，不与我们交互——我们没有可交互的服务器。</td>
+    <td>仅两件事：① 应用内购买时与华为应用市场通信；② 启动后检查是否有新版本。提词、跟读、录像全部离线可用。</td>
+    <td>只与华为应用市场交互，不与我们交互——我们没有可交互的服务器。</td>
+  </tr>
+  <tr>
+    <td><strong>安装应用</strong><br><code>REQUEST_INSTALL_PACKAGES</code></td>
+    <td>不弹窗（普通权限）；仅在应用内点击「立即更新」时才会用到</td>
+    <td>把从<strong>华为应用市场</strong>下载的本应用新版本安装包装上。与「更新」直接配套，因为本应用是 400 MB 级大包，走应用内更新比跳到应用市场重下更省流量。</td>
+    <td>安装包来自华为应用市场，我们不托管、不下载、不保存任何安装包。该权限无法用于安装其他应用——它只对本应用的包名生效。</td>
   </tr>
 </table>
 
@@ -220,7 +226,10 @@ iOS 版本由另一份独立政策覆盖，两者互不适用。</p>
 
 <h2><span class="n">5</span>第三方 SDK 清单</h2>
 
-<p>本应用<strong>只接入一个第三方 SDK</strong>，用于应用内购买，逐项列明如下：</p>
+<p>本应用<strong>只接入两个第三方 SDK，均来自华为 HMS Core</strong>：一个用于应用内购买，
+一个用于检查新版本。除此之外没有任何其他第三方组件。逐项列明如下：</p>
+
+<p><b>5.1 应用内支付（IAP Kit）</b></p>
 
 <table>
   <tr>
@@ -252,11 +261,47 @@ iOS 版本由另一份独立政策覆盖，两者互不适用。</p>
   </tr>
 </table>
 
+<p style="margin-top:18px"><b>5.2 应用内更新（AppGallery Kit · AppUpdateClient）</b></p>
+
+<table>
+  <tr>
+    <th>项目</th><th>内容</th>
+  </tr>
+  <tr>
+    <td>SDK 名称</td>
+    <td>华为 HMS Core · 应用内更新（AppGallery Kit）</td>
+  </tr>
+  <tr>
+    <td>提供方</td>
+    <td>华为终端有限公司</td>
+  </tr>
+  <tr>
+    <td>使用目的</td>
+    <td>检测应用市场是否发布了更新版本；有新版本时提示你升级，没有新版本则不显示任何内容</td>
+  </tr>
+  <tr>
+    <td>可能获取的信息</td>
+    <td>本应用的包名与当前版本号、设备型号与系统版本、网络类型。不获取华为帐号、不获取任何可识别个人身份的信息</td>
+  </tr>
+  <tr>
+    <td>触发时机</td>
+    <td>每次启动后约 8 秒检查一次，整个运行期间只发起一次</td>
+  </tr>
+  <tr>
+    <td>是否共享给其他方</td>
+    <td>否</td>
+  </tr>
+  <tr>
+    <td>其隐私声明</td>
+    <td><a href="https://consumer.huawei.com/cn/privacy/" target="_blank" rel="noopener">华为隐私声明（含应用市场服务的个人信息处理规则）</a></td>
+  </tr>
+</table>
+
 <ul>
   <li>你在购买时，<strong>支付由华为应用市场完成</strong>。我们不接触、不传输、不存储你的银行卡号、
   支付账号、账单地址或任何支付凭证。</li>
-  <li>除上述一项外，<strong>本应用不接入广告、统计、推送、社交分享、地图、云存储、崩溃上报等
-  任何其他第三方 SDK</strong>。</li>
+  <li>除上述两项（均为华为 HMS Core 提供）外，<strong>本应用不接入广告、统计、推送、社交分享、地图、
+  云存储、崩溃上报等任何其他第三方 SDK</strong>。</li>
 </ul>
 
 <h2><span class="n">6</span>未成年人</h2>
@@ -306,10 +351,10 @@ iOS 版本由另一份独立政策覆盖，两者互不适用。</p>
 <footer>
   <p class="row"><strong>朴研提词器</strong> · Android 版隐私政策 V1.3 · 2026-11-28</p>
   <p class="row">开发者：荣誉（个人开发者）</p>
-  <p class="row">应用备案号：陕ICP备20260354224号-1A</p>
+  <p class="row">应用备案号：陕ICP备2026035422号-1A</p>
   <p class="row">
     <a href="./data-rights-android.html">个人信息权利与删除申请</a> ·
-    <a href="./terms.html">用户协议</a> ·
+    <a href="./terms-android.html">用户协议</a> ·
     <a href="mailto:rongyu_314@qq.com">联系我们</a>
   </p>
 </footer>
